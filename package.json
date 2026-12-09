@@ -1,0 +1,30 @@
+{
+  "name": "teacher-site",
+  "version": "1.0.0",
+  "description": "Персональный сайт преподавателя ИТ с формой обратной связи, админ-панелью и чат-ботом поддержки",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "site",
+    "express",
+    "sqlite",
+    "feedback",
+    "admin",
+    "chatbot"
+  ],
+  "author": "Шевченко Светлана Николаевна",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.1",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "sqlite3": "^5.1.7"
+  }
+}
