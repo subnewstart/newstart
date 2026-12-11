@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Manrope', sans-serif; background: #f3f6fc; margin: 0; padding: 20px; color: #26354e; transition: background 0.3s, color 0.3s; }
+    .container { max-width: 1300px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: background 0.3s; }
+    h1 { color: #101c35; margin-top: 0; }
+    .back-link { display: inline-block; margin-bottom: 20px; color: #4263eb; text-decoration: none; font-weight: 700; }
+
+    #page-loader {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+      background: linear-gradient(90deg, #4263eb, #7857ec, #55d6c2);
+      z-index: 9999; transition: width 0.3s ease, opacity 0.3s ease;
+      box-shadow: 0 0 10px rgba(66, 99, 235, 0.6);
+    }
+    #page-loader.done { opacity: 0; }
+
+    #login-screen { text-align: center; padding: 50px 20px; }
+    #login-screen input { padding: 12px 15px; border: 1px solid #dce4ef; border-radius: 10px; font-size: 1rem; width: 250px; }
+    #login-screen button { padding: 12px 20px; border: none; border-radius: 10px; background: #4263eb; color: white; font-weight: 700; cursor: pointer; margin-left: 8px; }
+    #login-error { color: #ff4757; margin-top: 15px; font-weight: 600; display: none; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
+    .stat-card { background: #f8faff; padding: 18px; border-radius: 14px; border: 1px solid #e1e8f2; transition: background 0.3s; }
+    .stat-card strong { display: block; font-size: 1.8rem; color: #4263eb; }
+    .stat-card span { color: #6e7b92; font-size: 0.85rem; }
+
+    .toolbar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .toolbar input { flex: 1; min-width: 200px; padding: 11px 15px; border: 1px solid #dce4ef; border-radius: 10px; }
+    .toolbar button { padding: 11px 18px; border: none; border-radius: 10px; background: #4263eb; color: white; font-weight: 700; cursor: pointer; }
+    .toolbar button.export { background: #148365; }
+
+    .skel-row {
+      height: 60px; margin: 12px 0; border-radius: 12px;
+      background: linear-gradient(90deg, #eef2f9 25%, #f7f9fe 50%, #eef2f9 75%);
+      background-size: 200% 100%;
+      animation: skel 1.4s infinite;
+    }
+    @keyframes skel {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 14px; text-align: left; border-bottom: 1px solid #e1e8f2; vertical-align: top; }
+    th { background: #f8faff; font-weight: 700; color: #4263eb; }
+    tr.unread { background: #fffdf3; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 7px; font-size: 11px; font-weight: 700; }
+    .badge.new { background: #fff3cd; color: #856404; }
+    .badge.read { background: #e0f8ef; color: #148365; }
+    .pulse-dot {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: #ff4757; margin-right: 6px; animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.6); }
+      50% { box-shadow: 0 0 0 6px rgba(255, 71, 87, 0); }
+    }
+    .btn-del { background: #ff4757; color: white; border: none; padding: 7px 12px; border-radius: 7px; cursor: pointer; font-size: 0.8rem; }
+    .btn-read { background: #4263eb; color: white; border: none; padding: 7px 12px; border-radius: 7px; cursor: pointer; font-size: 0.8rem; margin-right: 5px; }
+    .empty { text-align: center; color: #6e7b92; padding: 40px; }
+    .email-link { color: #4263eb; font-weight: 600; }
+
+    .toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #101c35; color: white; padding: 12px 22px; border-radius: 12px;
+      font-weight: 600; font-size: 0.88rem; z-index: 9999;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25); opacity: 0; transition: all 0.3s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.error { background: #ff4757; }
+
+    /* Тёмная тема */
+    body.dark-theme { background: #0b1220; color: #c5d0e0; }
+    body.dark-theme .container { background: #151d2e; }
+    body.dark-theme h1 { color: #e8edf7; }
+    body.dark-theme .stat-card { background: #1e2a42; border-color: #2a3547; }
+    body.dark-theme th { background: #1e2a42; }
+    body.dark-theme td { border-bottom-color: #2a3547; }
+    body.dark-theme .toolbar input { background: #1e2a42; border-color: #2a3547; color: #c5d0e0; }
+    body.dark-theme tr.unread { background: #1a2540; }
+    body.dark-theme .skel-row { background: linear-gradient(90deg, #1e2a42 25%, #2a3547 50%, #1e2a42 75%); background-size: 200% 100%; }
+
+    #theme-toggle {
+      position: fixed; bottom: 30px; right: 30px; z-index: 999;
+      width: 48px; height: 48px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, #4263eb, #7857ec); color: white;
+      font-size: 20px; cursor: pointer; box-shadow: 0 5px 15px rgba(66, 99, 235, 0.4);
+      transition: transform 0.2s;
+    }
+    #theme-toggle:hover { transform: scale(1.1) rotate(15deg); }
+  </style>
+</head>
+<body>
+  <div id="page-loader"></div>
+  <div class="container">
+    <a href="./index.html" class="back-link">← На сайт</a>
+
+    <div id="login-screen">
+      <h2>🔒 Вход в админ-панель</h2>
+      <input type="email" id="admin-email" placeholder="Email преподавателя" autocomplete="username" onkeypress="if(event.key==='Enter') login()"><input type="password" id="admin-password" placeholder="Пароль" autocomplete="current-password" onkeypress="if(event.key==='Enter') login()">
+      <button onclick="login()">Войти</button>
+      <div id="login-error">Неверный пароль</div>
+    </div>
+
+    <div id="messages-screen" style="display: none;">
+      <h1>📩 Входящие сообщения</h1>
+
+      <div class="stats">
+        <div class="stat-card"><strong id="stat-total">0</strong><span>Всего сообщений</span></div>
+        <div class="stat-card"><strong id="stat-today">0</strong><span>За сегодня</span></div>
+        <div class="stat-card"><strong id="stat-unread">0</strong><span>Непрочитанных</span></div>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="search-input" placeholder="Поиск по имени, email или тексту..." oninput="debouncedSearch()">
+        <button class="export" onclick="exportCSV()">📥 Экспорт CSV</button>
+        <button onclick="logout()" style="background:#6e7b92;">Выйти</button>
+      </div>
+
+      <div id="skeleton" style="display:none;">
+        <div class="skel-row"></div>
+        <div class="skel-row"></div>
+        <div class="skel-row"></div>
+      </div>
+
+      <table id="messages-table" style="display:none;">
+        <thead>
+          <tr>
+            <th>Дата</th><th>ФИО</th><th>Email</th><th>Сообщение</th><th>Статус</th><th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="messages-body"></tbody>
+      </table>
+      <div id="empty-msg" class="empty" style="display:none;">Пока сообщений нет.</div>
+      
+      <!-- Блок авторов в админке -->
+      <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #e1e8f2; text-align: center; color: #6e7b92; font-size: 0.8rem;">
+        <p style="margin: 0 0 5px;">Сайт разработан студентами 3 курса (2024–2027):</p>
+        <p style="margin: 0; font-weight: 700; color: #101c35;">Коляда Денис Аркадьевич · Маринкина Диана Маратовна</p>
+        <p style="margin: 5px 0 0;">Под руководством Шевченко Светланы Николаевны</p>
+      </div>
+    </div>
+  </div>
+
+  <button id="theme-toggle" title="Переключить тему">🌙</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script>
+    const db = window.supabase && window.SUPABASE_CONFIG
+      ? window.supabase.createClient(window.SUPABASE_CONFIG.url, window.SUPABASE_CONFIG.anonKey)
+      : null;
+    let searchTimeout = null;
+    let currentMessages = [];
+
+    (function() {
+      const loader = document.getElementById('page-loader');
+      let width = 0;
+      const interval = setInterval(() => { width += Math.random() * 15; if (width > 90) width = 90; loader.style.width = width + '%'; }, 200);
+      window.addEventListener('load', () => { clearInterval(interval); loader.style.width = '100%'; setTimeout(() => loader.classList.add('done'), 300); });
+    })();
+    (function() {
+      const toggle = document.getElementById('theme-toggle');
+      if (localStorage.getItem('theme') === 'dark') { document.body.classList.add('dark-theme'); toggle.textContent = '☀️'; }
+      toggle.addEventListener('click', () => { const dark = document.body.classList.toggle('dark-theme'); toggle.textContent = dark ? '☀️' : '🌙'; localStorage.setItem('theme', dark ? 'dark' : 'light'); });
+    })();
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!db) { showLoginError('Сначала заполните public/supabase-config.js'); return; }
+      const { data: { session } } = await db.auth.getSession();
+      if (session) showDashboard();
+    });
+
+    async function login() {
+      const email = document.getElementById('admin-email')?.value.trim();
+      const password = document.getElementById('admin-password').value;
+      if (!email || !password || !db) { showLoginError('Введите email и пароль.'); return; }
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) { showLoginError('Не удалось войти. Проверьте email и пароль.'); return; }
+      document.getElementById('login-error').style.display = 'none';
+      showDashboard();
+    }
+    async function logout() { await db.auth.signOut(); location.reload(); }
+    function showDashboard() {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('messages-screen').style.display = 'block';
+      loadAll();
+    }
+    function showLoginError(message) {
+      const el = document.getElementById('login-error'); el.textContent = message; el.style.display = 'block';
+    }
+    function loadAll() { loadMessages(); loadStats(); }
+    async function loadStats() {
+      const start = new Date(); start.setHours(0,0,0,0);
+      const [all, today, unread] = await Promise.all([
+        db.from('messages').select('id', { count: 'exact', head: true }),
+        db.from('messages').select('id', { count: 'exact', head: true }).gte('created_at', start.toISOString()),
+        db.from('messages').select('id', { count: 'exact', head: true }).eq('is_read', false)
+      ]);
+      if (all.error || today.error || unread.error) { showToast('Не удалось загрузить статистику', true); return; }
+      animateNumber('stat-total', all.count || 0); animateNumber('stat-today', today.count || 0); animateNumber('stat-unread', unread.count || 0);
+    }
+    function animateNumber(id, target) {
+      const el = document.getElementById(id); let current = 0; const step = Math.max(1, Math.ceil(target / 30));
+      const interval = setInterval(() => { current = Math.min(target, current + step); el.textContent = current; if (current >= target) clearInterval(interval); }, 30);
+    }
+    async function loadMessages() {
+      const search = document.getElementById('search-input').value.trim();
+      document.getElementById('skeleton').style.display = 'block'; document.getElementById('messages-table').style.display = 'none';
+      let query = db.from('messages').select('*').order('created_at', { ascending: false }).limit(500);
+      if (search) query = query.or(`name.ilike.%${search}%,email.ilike.%${search}%,message.ilike.%${search}%`);
+      const { data, error } = await query;
+      document.getElementById('skeleton').style.display = 'none';
+      if (error) { showToast('Нет доступа к сообщениям. Проверьте учётную запись преподавателя и RLS.', true); return; }
+      currentMessages = data || []; renderMessages(currentMessages);
+    }
+    function debouncedSearch() { clearTimeout(searchTimeout); searchTimeout = setTimeout(loadMessages, 400); }
+    function renderMessages(data) {
+      const table = document.getElementById('messages-table'), tbody = document.getElementById('messages-body'), empty = document.getElementById('empty-msg');
+      if (!data || !data.length) { empty.style.display = 'block'; table.style.display = 'none'; return; }
+      table.style.display = 'table'; empty.style.display = 'none'; tbody.innerHTML = '';
+      data.forEach(msg => {
+        const tr = document.createElement('tr'); if (!msg.is_read) tr.className = 'unread';
+        const date = new Date(msg.created_at).toLocaleString('ru-RU');
+        const badge = msg.is_read ? '<span class="badge read">Прочитано</span>' : '<span class="badge new"><span class="pulse-dot"></span>Новое</span>';
+        const readBtn = msg.is_read ? '' : `<button class="btn-read" onclick="markRead(${msg.id})">Прочитано</button>`;
+        tr.innerHTML = `<td style="white-space:nowrap;">${escapeHtml(date)}</td><td><strong>${escapeHtml(msg.name)}</strong></td><td><span class="email-link" data-email="${escapeHtml(msg.email)}" style="cursor:pointer;" title="Нажмите, чтобы скопировать">${escapeHtml(msg.email)} <i class="fa-regular fa-copy" style="font-size:0.75rem;opacity:0.6;"></i></span></td><td style="max-width:380px;">${escapeHtml(msg.message)}</td><td>${badge}</td><td>${readBtn}<button class="btn-del" onclick="deleteMessage(${msg.id})">Удалить</button></td>`;
+        tr.querySelector('.email-link').addEventListener('click', () => copyEmail(msg.email)); tbody.appendChild(tr);
+      });
+    }
+    function escapeHtml(value) { const div = document.createElement('div'); div.textContent = String(value ?? ''); return div.innerHTML; }
+    async function markRead(id) { const { error } = await db.from('messages').update({ is_read: true }).eq('id', id); if (error) showToast('Не удалось обновить статус', true); else loadAll(); }
+    async function deleteMessage(id) { if (!confirm('Удалить сообщение?')) return; const { error } = await db.from('messages').delete().eq('id', id); if (error) showToast('Не удалось удалить сообщение', true); else loadAll(); }
+    function exportCSV() {
+      const rows = [['ID','Дата','ФИО','Email','Сообщение','Прочитано'], ...currentMessages.map(m => [m.id, new Date(m.created_at).toLocaleString('ru-RU'), m.name, m.email, m.message, m.is_read ? 'Да' : 'Нет'])];
+      const cell = v => `"${String(v ?? '').replace(/[\r\n]+/g,' ').replace(/"/g,'""')}"`;
+      const blob = new Blob(['\uFEFF' + rows.map(row => row.map(cell).join(';')).join('\r\n')], {type:'text/csv;charset=utf-8'});
+      const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'messages.csv'; a.click(); URL.revokeObjectURL(url);
+    }
+    function copyEmail(email) { navigator.clipboard.writeText(email).then(() => showToast('Email скопирован: ' + email)).catch(() => showToast('Не удалось скопировать', true)); }
+    function showToast(text, isError) { const toast = document.createElement('div'); toast.className = 'toast' + (isError ? ' error' : ''); toast.textContent = text; document.body.appendChild(toast); requestAnimationFrame(() => toast.classList.add('show')); setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2500); }
+  </script>
+</body>
+</html>

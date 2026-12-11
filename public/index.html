@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Шевченко Светлана Николаевна — преподаватель ИТ | КГБПОУ «ПИК»</title>
+  <meta name="description" content="Персональный сайт преподавателя ИТ. Подготовка к чемпионатам, разработка информационных систем.">
+  <link rel="canonical" href="https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY/">
+  <meta name="theme-color" content="#4263eb">
+
+  <meta property="og:title" content="Шевченко Светлана Николаевна — преподаватель ИТ">
+  <meta property="og:description" content="Наставник будущих специалистов. Подготовка к чемпионатам, проекты, консультации.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY/">
+  <meta property="og:image" content="./images/teacher.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Шевченко Светлана Николаевна",
+    "jobTitle": "Преподаватель информационных технологий",
+    "worksFor": {
+      "@type": "EducationalOrganization",
+      "name": "КГБПОУ «ПИК»"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="./script.js" defer></script>
+</head>
+
+<body>
+  <div id="page-loader"></div>
+  <div class="custom-cursor"></div>
+
+  <!-- ПОИСК (Ctrl+K) -->
+  <div id="search-modal" class="search-modal">
+    <div class="search-container">
+      <div class="search-header">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="global-search-input" placeholder="Поиск по сайту... (Например: практика, кейсы)">
+        <span class="search-esc" onclick="closeSearch()">ESC</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- ВИДЖЕТ ДОСТУПНОСТИ -->
+  <div id="accessibility-widget">
+    <button id="a11y-toggle" aria-label="Настройки доступности"><i class="fa-solid fa-universal-access"></i></button>
+    <div id="a11y-panel" class="a11y-panel">
+      <h4>Доступность</h4>
+      <button onclick="toggleA11yClass('text-lg')">Крупный текст</button>
+      <button onclick="toggleA11yClass('high-contrast')">Высокий контраст</button>
+      <button onclick="resetA11y()" style="color: #ff4757;">Сбросить</button>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="На главную">
+        <span class="brand-icon" id="brand-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+        <span>КГБПОУ «ПИК»<small>г. Арсеньев · Приморский край</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#home">Главная</a>
+        <a href="#about">О преподавателе</a>
+        <a href="#timeline">Достижения</a>
+        <a href="#tools">Инструменты</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#quiz">Квиз</a>
+        <a href="#booking">Запись</a>
+        <a href="#contact">Связь</a>
+        <button id="search-trigger" class="search-trigger" title="Поиск (Ctrl+K)"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <canvas id="particles-canvas" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0;"></canvas>
+      <div class="container hero-content">
+        <p class="eyebrow" id="dynamic-greeting">Информационные технологии · Образование</p>
+        <h1 class="hero-title">Шевченко<br><span>Светлана Николаевна</span></h1>
+        <p class="hero-subtitle">
+          Преподаватель информационных технологий и наставник будущих специалистов.
+          <br><strong style="color: #9fe8e7;">⚡ Обещаю ответить на вашу заявку в течение 2 часов.</strong>
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 25px;">
+          <!-- Убрали инлайн-стили, теперь работает через классы -->
+          <a class="button" href="#booking">
+            Записаться на консультацию <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+          </a>
+          <a class="button button--light" href="#cases">Посмотреть кейсы</a>
+        </div>
+        <div class="hero-note">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>КГБПОУ «ПИК», город Арсеньев, Приморский край</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- О ПРЕПОДАВАТЕЛЕ -->
+    <section class="section" id="about">
+      <div class="container">
+        <p class="eyebrow">О преподавателе</p>
+        <h2 class="section-title">Знания, практика и поддержка</h2>
+        <div class="about-grid">
+          <div class="portrait-wrap">
+            <img class="portrait" src="./images/teacher.jpg" alt="Шевченко Светлана Николаевна" onerror="this.style.display='none'; document.getElementById('fallback-photo').style.display='flex';">
+            <div class="portrait-fallback" id="fallback-photo">
+              <i class="fa-solid fa-laptop-code"></i><span>Шевченко С.Н.</span>
+            </div>
+            <div class="portrait-badge">
+              <strong>Наставник будущих специалистов</strong>
+              <span>Информационные системы и программирование</span>
+            </div>
+          </div>
+          <div class="about-copy">
+            <p class="eyebrow">Профессиональный подход</p>
+            <h3 class="section-title section-title--small">Учиться, создавая реальные проекты</h3>
+            <p class="intro">Шевченко Светлана Николаевна — преподаватель информационных технологий КГБПОУ «ПИК» города Арсеньева и руководитель производственной практики по модулю ПМ.05 «Разработка информационных систем».</p>
+            <p>Активный участник федерального проекта «Профессионалитет». Готовит студентов к чемпионатам «Профессионалы» и «Робофест».</p>
+            <ul class="benefits">
+              <li><span class="check"><i class="fa-solid fa-check"></i></span>Руководство практикой ПМ.05</li>
+              <li><span class="check"><i class="fa-solid fa-check"></i></span>Подготовка к чемпионатам</li>
+              <li><span class="check"><i class="fa-solid fa-check"></i></span>Индивидуальный подход</li>
+              <li><span class="check"><i class="fa-solid fa-check"></i></span>Развитие стратегического мышления</li>
+            </ul>
+            <div class="expert-card">
+              <span class="expert-icon"><i class="fa-solid fa-award"></i></span>
+              <div>
+                <strong>Эксперт и технический администратор</strong>
+                <p>Эксперт движения «Профессионалы» по компетенции «Инженерный дизайн САПР».</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- БЛОК С ГЕОЛОКАЦИЕЙ -->
+        <div class="location-card">
+          <div class="location-header">
+            <div>
+              <h3>📍 Мы находимся здесь</h3>
+              <p>г. Арсеньев, ул. Мира, 11 (КГБПОУ «ПИК»)</p>
+            </div>
+            <a href="https://yandex.ru/maps/?rtext=~44.1704,133.2669" target="_blank" class="button">
+              <i class="fa-solid fa-route"></i> Построить маршрут
+            </a>
+          </div>
+          <div class="map-container">
+            <iframe src="https://yandex.ru/map-widget/v1/?ll=133.2669%2C44.1704&z=16&pt=133.2669,44.1704,pm2rdm" allowfullscreen="true"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ТАЙМЛАЙН -->
+    <section class="section section--soft" id="timeline">
+      <div class="container">
+        <p class="eyebrow">История и достижения</p>
+        <h2 class="section-title">Путь наставника</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2026</span>
+              <h3>Эксперт движения «Профессионалы»</h3>
+              <p>Компетенция «Инженерный дизайн САПР». Подготовка победителей и призеров.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2024</span>
+              <h3>Запуск производственной практики ПМ.05</h3>
+              <p>Разработка программы практики и внедрение реальных IT-проектов в учебный процесс.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2022</span>
+              <h3>Участник «Профессионалитет»</h3>
+              <p>Активное внедрение федеральных стандартов и практико-ориентированного подхода.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИНСТРУМЕНТЫ РАЗРАБОТЧИКА -->
+    <section class="section" id="tools">
+      <div class="container">
+        <p class="eyebrow">Экосистема разработчика</p>
+        <h2 class="section-title">Инструменты студента</h2>
+        <p class="section-lead">Сервисы, которые мы используем на занятиях и при подготовке к проектам.</p>
+        
+        <div class="tools-grid">
+          <a href="https://code.visualstudio.com/" target="_blank" class="tool-card">
+            <div class="tool-icon" style="color: #007acc;"><i class="fa-solid fa-code"></i></div>
+            <h3>VS Code</h3>
+            <p>Редактор кода</p>
+          </a>
+          <a href="https://github.com/" target="_blank" class="tool-card">
+            <div class="tool-icon" style="color: #24292e;"><i class="fa-brands fa-github"></i></div>
+            <h3>GitHub</h3>
+            <p>Хостинг проектов</p>
+          </a>
+          <a href="https://www.figma.com/" target="_blank" class="tool-card">
+            <div class="tool-icon" style="color: #f24e1e;"><i class="fa-brands fa-figma"></i></div>
+            <h3>Figma</h3>
+            <p>Дизайн и прототипы</p>
+          </a>
+          <a href="https://stackoverflow.com/" target="_blank" class="tool-card">
+            <div class="tool-icon" style="color: #f48024;"><i class="fa-brands fa-stack-overflow"></i></div>
+            <h3>Stack Overflow</h3>
+            <p>Ответы на вопросы</p>
+          </a>
+          <a href="https://developer.mozilla.org/ru/" target="_blank" class="tool-card">
+            <div class="tool-icon" style="color: #8cb4ff;"><i class="fa-solid fa-book-open"></i></div>
+            <h3>MDN Docs</h3>
+            <p>Документация</p>
+          </a>
+          <a href="https://chatgpt.com/" target="_blank" class="tool-card">
+            <div class="tool-icon" style="color: #10a37f;"><i class="fa-solid fa-robot"></i></div>
+            <h3>ChatGPT</h3>
+            <p>AI-помощник</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- КЕЙСЫ -->
+    <section class="section section--soft" id="cases">
+      <div class="container">
+        <p class="eyebrow">Портфолио</p>
+        <h2 class="section-title">Успешные кейсы</h2>
+        <p class="section-lead">Нажмите на карточку, чтобы узнать подробности.</p>
+        <div class="cases-grid">
+          <article class="case-card" data-title="Система учета для колледжа" data-icon="fa-solid fa-microchip" data-desc="Разработка базы данных и интерфейса для автоматизации расписания." data-tech="Python, Django, PostgreSQL">
+            <div class="case-img"><i class="fa-solid fa-microchip"></i></div>
+            <div class="case-content"><span class="case-tag">ПМ.05</span><h3>Система учета для колледжа</h3><p>Автоматизация расписания.</p></div>
+          </article>
+          <article class="case-card" data-title="Призер «Профессионалы»" data-icon="fa-solid fa-trophy" data-desc="Студент занял 2 место в компетенции «Инженерный дизайн САПР»." data-tech="Компас-3D, AutoCAD">
+            <div class="case-img"><i class="fa-solid fa-trophy"></i></div>
+            <div class="case-content"><span class="case-tag">Чемпионат</span><h3>Призер «Профессионалы»</h3><p>2 место в САПР.</p></div>
+          </article>
+          <article class="case-card" data-title="Прототип умного устройства" data-icon="fa-solid fa-robot" data-desc="Создание IoT-устройства на базе Arduino для мониторинга температуры." data-tech="Arduino, C++, Node.js">
+            <div class="case-img"><i class="fa-solid fa-robot"></i></div>
+            <div class="case-content"><span class="case-tag">Робототехника</span><h3>Умное устройство</h3><p>IoT на Arduino.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- КВИЗ -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <p class="eyebrow">Проверка знаний</p>
+        <h2 class="section-title">Мини-квиз по IT</h2>
+        <div class="quiz-container" id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- ЗАПИСЬ (ДАТА РОЖДЕНИЯ) -->
+    <section class="section section--soft" id="booking">
+      <div class="container">
+        <p class="eyebrow">Онлайн-запись</p>
+        <h2 class="section-title">Записаться на консультацию</h2>
+        <div class="booking-grid">
+          <div class="booking-info">
+            <p>Оставьте свои данные, и я свяжусь с вами для подтверждения.</p>
+            <div class="contact-detail"><i class="fa-solid fa-clock"></i><div><strong>Время ответа</strong><span>До 2 часов</span></div></div>
+          </div>
+          <form class="booking-form" id="booking-form">
+            <div class="form-row">
+              <div class="field"><label>ФИО</label><input type="text" id="book-name" placeholder="Ваше имя" required></div>
+              <div class="field"><label>Email</label><input type="email" id="book-email" placeholder="name@example.com" required></div>
+            </div>
+            <div class="field">
+              <label>Дата рождения</label>
+              <input type="text" id="book-date" placeholder="ДД.ММ.ГГГГ" maxlength="10" oninput="window.maskDate(this)" required>
+            </div>
+            <button class="button" type="submit">Записаться <i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ДИСЦИПЛИНЫ -->
+    <section class="section" id="disciplines">
+      <div class="container">
+        <h2 class="section-title">Дисциплины</h2>
+        <div class="courses-grid">
+          <article class="course-card" aria-expanded="false">
+            <button class="course-trigger" type="button" aria-expanded="false">
+              <span class="course-icon"><i class="fa-solid fa-diagram-project"></i></span>
+              <span class="course-text"><strong>Разработка ИС (ПМ.05)</strong><span>Проектирование и создание систем.</span></span>
+              <i class="fa-solid fa-chevron-down course-chevron"></i>
+            </button>
+            <div class="course-details"><p>Студенты проходят этапы от анализа до тестирования.</p></div>
+          </article>
+          <article class="course-card" aria-expanded="false">
+            <button class="course-trigger" type="button" aria-expanded="false">
+              <span class="course-icon"><i class="fa-solid fa-database"></i></span>
+              <span class="course-text"><strong>Базы данных</strong><span>Структурирование и обработка.</span></span>
+              <i class="fa-solid fa-chevron-down course-chevron"></i>
+            </button>
+            <div class="course-details"><p>Изучение реляционных баз данных и SQL.</p></div>
+          </article>
+          <article class="course-card" aria-expanded="false">
+            <button class="course-trigger" type="button" aria-expanded="false">
+              <span class="course-icon"><i class="fa-solid fa-code"></i></span>
+              <span class="course-text"><strong>Веб-разработка</strong><span>Создание сайтов.</span></span>
+              <i class="fa-solid fa-chevron-down course-chevron"></i>
+            </button>
+            <div class="course-details"><p>HTML, CSS, JavaScript и адаптивность.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--soft" id="faq">
+      <div class="container">
+        <p class="eyebrow">Частые вопросы</p>
+        <h2 class="section-title">FAQ</h2>
+        <div class="faq-list">
+          <details class="faq-item"><summary>Как записаться на консультацию?</summary><p>Оставьте заявку в форме записи или напишите в чат-бот.</p></details>
+          <details class="faq-item"><summary>Помогаете ли вы с подготовкой к чемпионатам?</summary><p>Да, я готовлю студентов к «Профессионалам» и «Робофесту».</p></details>
+          <details class="faq-item"><summary>Что нужно для практики по ПМ.05?</summary><p>Необходимо знание основ программирования и баз данных.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОБРАТНАЯ СВЯЗЬ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <p class="eyebrow">Обратная связь</p>
+        <h2 class="section-title">Буду рада Вашим вопросам</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p>Задайте вопрос о занятиях, практике или проектах.</p>
+            <div class="contact-detail"><i class="fa-solid fa-building"></i><div><strong>Место работы</strong><span>КГБПОУ «ПИК»</span></div></div>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <div class="form-row">
+              <div class="field"><label for="name">ФИО</label><input id="name" name="name" type="text" placeholder="Ваше имя" required></div>
+              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="name@example.com" required></div>
+            </div>
+            <div class="field">
+              <label for="message">Текст вопроса</label>
+              <textarea id="message" name="message" placeholder="Напишите вопрос..." required></textarea>
+            </div>
+            <button class="button" type="submit">Отправить сообщение <i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="authors-block">
+        <div class="authors-info"><span class="authors-label">Сайт разработан студентами 3 курса</span><span class="authors-group">Группа 2024–2027</span></div>
+        <div class="authors-names"><span>Коляда Денис</span><span>Маринкина Диана</span></div>
+        <div class="authors-teacher">Под руководством <strong>Шевченко С.Н.</strong></div>
+      </div>
+      <div class="footer-inner">
+        <p>© 2026 Шевченко Светлана Николаевна.</p>
+        <a href="./admin.html" style="color: #9fe8e7; opacity: 0.7;">⚙️ Админ-панель</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollTopBtn" title="Наверх">↑</button>
+  <button id="theme-toggle" title="Переключить тему">🌙</button>
+
+  <div class="mobile-cta"><a href="#booking" class="button">Записаться</a></div>
+
+  <div id="chat-widget">
+    <button id="chat-toggle" aria-label="Открыть чат"><i class="fa-solid fa-comments"></i></button>
+    <div id="chat-window" style="display:none;">
+      <div class="chat-header">
+        <div class="chat-header-info"><span class="chat-avatar">🤖</span><div><strong>AI-Помощник</strong><small>Онлайн</small></div></div>
+        <button id="chat-close">✕</button>
+      </div>
+      <div class="chat-messages" id="chat-messages"><div class="chat-msg bot">Здравствуйте! Задайте вопрос голосом или текстом.</div></div>
+      <div class="chat-quick-replies">
+        <button data-question="Дисциплины">📚 Дисциплины</button>
+        <button data-question="Запись">📅 Запись</button>
+      </div>
+      <form class="chat-input-row" id="chat-form">
+        <button type="button" id="voice-btn" title="Голосовой ввод"><i class="fa-solid fa-microphone"></i></button>
+        <input type="text" id="chat-input" placeholder="Напишите вопрос..." autocomplete="off">
+        <button type="submit">➤</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="gallery-modal" id="galleryModal">
+    <div class="gallery-modal-content">
+      <button class="gallery-modal-close" onclick="closeGalleryModal()">✕</button>
+      <div class="gallery-modal-icon" id="modalIcon"></div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <div id="modalTech" style="margin-top: 15px; font-weight: bold; color: #4263eb;"></div>
+      <button class="button" style="margin-top: 25px;" onclick="document.getElementById('galleryModal').classList.remove('active'); document.getElementById('booking').scrollIntoView({behavior:'smooth'});">Хочу такой же проект</button>
+    </div>
+  </div>
+
+  <canvas id="matrix-canvas"></canvas>
+</body>
+</html>
